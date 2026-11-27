@@ -28,7 +28,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        $defaultRoute = $request->user()?->isAdmin()
+            ? route('admin.dashboard')
+            : route('home');
+
+        return redirect()->intended($defaultRoute);
     }
 
     /**

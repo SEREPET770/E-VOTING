@@ -46,7 +46,7 @@ class LoginRequest extends FormRequest
 
         $identifier = trim($this->string('identifier')->toString());
         $user = User::query()
-            ->where('role', 'pemilih')
+            ->whereIn('role', ['admin', 'pemilih'])
             ->where(function ($query) use ($identifier): void {
                 $query->where('nia_pbsb', $identifier)
                     ->orWhere('email', $identifier);

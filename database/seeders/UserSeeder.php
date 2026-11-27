@@ -10,7 +10,25 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun Demo
+        // Akun Demo Admin
+        // Nama: Ahmad Fauzan
+        // Email: admin@cssmora.test
+        // NIA PBSB: ADMIN001
+        // Password: password
+        // Role: admin
+        User::updateOrCreate(
+            ['email' => 'admin@cssmora.test'],
+            [
+                'name' => 'Ahmad Fauzan',
+                'nia_pbsb' => 'ADMIN001',
+                'email_verified_at' => now(),
+                'password' => Hash::make('password'),
+                'role' => 'admin',
+                'sudah_memilih' => false,
+            ]
+        );
+
+        // Akun Demo Pemilih
         // Nama: Ahmad Fauzi
         // NIA PBSB: 2026000001
         // Password: password
@@ -31,15 +49,17 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($pemilih as $data) {
-            User::create([
-                'name' => $data['name'],
-                'nia_pbsb' => $data['nia_pbsb'],
-                'email' => $data['email'],
-                'email_verified_at' => now(),
-                'password' => Hash::make('password'),
-                'role' => 'pemilih',
-                'sudah_memilih' => false,
-            ]);
+            User::updateOrCreate(
+                ['email' => $data['email']],
+                [
+                    'name' => $data['name'],
+                    'nia_pbsb' => $data['nia_pbsb'],
+                    'email_verified_at' => now(),
+                    'password' => Hash::make('password'),
+                    'role' => 'pemilih',
+                    'sudah_memilih' => false,
+                ]
+            );
         }
     }
 }
