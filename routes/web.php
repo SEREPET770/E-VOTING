@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\KandidatController as AdminKandidatController;
 use App\Http\Controllers\Admin\PemilihController as AdminPemilihController;
+use App\Http\Controllers\Admin\PengaturanController as AdminPengaturanController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DaftarKandidatController;
 use App\Http\Controllers\PilihController;
@@ -42,6 +43,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::post('/', [AdminKandidatController::class, 'store'])->name('store');
         Route::put('/{id}', [AdminKandidatController::class, 'update'])->name('update');
         Route::delete('/{id}', [AdminKandidatController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('pengaturan')->name('pengaturan.')->group(function () {
+        Route::get('/', [AdminPengaturanController::class, 'index'])->name('index');
+        Route::put('/', [AdminPengaturanController::class, 'update'])->name('update');
+        Route::post('/mulai', [AdminPengaturanController::class, 'mulai'])->name('mulai');
+        Route::post('/tutup', [AdminPengaturanController::class, 'tutup'])->name('tutup');
     });
 });
 
