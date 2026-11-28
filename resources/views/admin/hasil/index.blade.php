@@ -76,152 +76,166 @@
             </div>
         </section>
 
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {{-- 3. Perolehan Suara Kandidat --}}
-            <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs lg:col-span-2">
-                <h3 class="text-base font-bold text-slate-900">Perolehan suara kandidat</h3>
-                <p class="mt-3 text-[11px] text-slate-500">
-                    Berdasarkan {{ $laporan['total_suara_valid'] }} suara valid &bull; {{ $laporan['status_label'] }}
-                </p>
+        <div class="grid grid-cols-1 gap-5">
+            {{-- 3. Perolehan Suara Kandidat: lebar penuh, kandidat berdampingan --}}
+            <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
+                <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Perolehan suara kandidat</h3>
+                        <p class="mt-1.5 text-[11px] text-slate-500">
+                            Berdasarkan {{ $laporan['total_suara_valid'] }} suara valid &bull;
+                            {{ $laporan['status_label'] }}
+                        </p>
+                    </div>
 
-                <div class="mt-6 space-y-6">
+                    @if ($laporan['kandidat'] !== [])
+                        <p class="text-xs text-slate-500">
+                            Total suara valid
+                            <span class="ml-1 text-sm font-bold text-slate-900">{{ $laporan['total_suara_valid'] }}
+                                suara</span>
+                        </p>
+                    @endif
+                </div>
+
+                <div class="mt-5"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1rem;">
                     @forelse ($laporan['kandidat'] as $k)
-                        <div>
-                            <div class="flex items-center gap-4">
-                                <div class="h-14 w-24 shrink-0 overflow-hidden rounded-md bg-slate-100">
-                                    @if (!empty($k['foto_url']))
-                                        <img src="{{ $k['foto_url'] }}" alt="Foto {{ $k['nama'] }}"
-                                            class="h-full w-full object-cover">
-                                    @else
-                                        <div
-                                            class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 text-sm font-bold text-blue-400">
-                                            {{ $k['nomor_label'] }}
-                                        </div>
-                                    @endif
-                                </div>
-                                <div>
-                                    <p class="text-xs font-bold text-[#0B42C1]">Kandidat {{ $k['nomor_label'] }}</p>
-                                    <p class="mt-0.5 text-[10px] text-slate-500">Calon Ketua</p>
-                                </div>
+                        <div class="flex items-center gap-4 rounded-xl border border-slate-100 p-3"
+                            style="background: #F8FAFC;">
+                            <div class="overflow-hidden rounded-md bg-slate-100"
+                                style="width: 80px; height: 56px; flex: none;">
+                                @if (!empty($k['foto_url']))
+                                    <img src="{{ $k['foto_url'] }}" alt="Foto {{ $k['nama'] }}"
+                                        class="h-full w-full object-cover">
+                                @else
+                                    <div
+                                        class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 text-sm font-bold text-blue-400">
+                                        {{ $k['nomor_label'] }}
+                                    </div>
+                                @endif
                             </div>
 
-                            <p class="mt-3 text-[11px] font-semibold text-slate-800">{{ $k['nomor_label'] }}&nbsp;
-                                {{ $k['nama'] }}</p>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <p class="truncate text-xs font-bold text-slate-900">
+                                        {{ $k['nomor_label'] }}&nbsp;{{ $k['nama'] }}
+                                    </p>
+                                    <p class="shrink-0 text-[11px] font-semibold text-slate-700">
+                                        {{ $k['jumlah_suara'] }} suara &middot; {{ $persen($k['persentase']) }}%
+                                    </p>
+                                </div>
+                                <p class="mt-0.5 text-[10px] text-slate-500">
+                                    <span class="font-semibold text-[#0B42C1]">Kandidat {{ $k['nomor_label'] }}</span>
+                                    &middot; Calon Ketua
+                                </p>
 
-                            <div class="mt-1.5 flex items-center gap-3">
-                                <div class="h-5 flex-1 overflow-hidden rounded-sm bg-slate-100">
-                                    <div class="h-full rounded-sm"
-                                        style="width: {{ min(100, max(0, $k['persentase'])) }}%; background-color: {{ $k['warna'] }};">
+                                {{-- Batang persentase --}}
+                                <div
+                                    style="margin-top: 8px; height: 12px; background: #E2E8F0; border-radius: 6px; overflow: hidden;">
+                                    <div
+                                        style="height: 100%; border-radius: 6px; width: {{ min(100, max(0, $k['persentase'])) }}%; background-color: {{ $k['warna'] }};">
                                     </div>
                                 </div>
-                                <p class="w-28 shrink-0 text-[11px] font-semibold text-slate-700">
-                                    {{ $k['jumlah_suara'] }} suara / {{ $persen($k['persentase']) }}%
-                                </p>
                             </div>
                         </div>
                     @empty
-                        <div
-                            class="rounded-xl border border-dashed border-slate-300 px-6 py-10 text-center text-xs text-slate-400">
+                        <div class="rounded-xl border border-dashed border-slate-300 px-6 py-10 text-center text-xs text-slate-400"
+                            style="grid-column: 1 / -1;">
                             Belum ada kandidat yang dipublikasikan.
                         </div>
                     @endforelse
                 </div>
-
-                @if ($laporan['kandidat'] !== [])
-                    <div class="mt-4 flex justify-between text-[10px] text-slate-400">
-                        <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
-                    </div>
-
-                    <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
-                        <span class="font-semibold text-slate-700">Total suara valid</span>
-                        <span class="font-bold text-slate-900">{{ $laporan['total_suara_valid'] }} suara</span>
-                    </div>
-                @endif
             </section>
 
-            <div class="space-y-5 self-start">
+            {{-- Baris bawah: peringkat (kiri) & ekspor (kanan) --}}
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.25rem;">
                 {{-- 4. Peringkat Sementara --}}
                 <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
-                    <h3 class="text-base font-bold text-slate-900">Peringkat sementara</h3>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h3 class="text-base font-bold text-slate-900">Peringkat sementara</h3>
+                        <p class="text-[10px] text-slate-400">Urutan ini bukan penetapan pemenang.</p>
+                    </div>
 
-                    <div class="mt-4 space-y-5">
+                    <div class="mt-4"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem;">
                         @forelse ($laporan['peringkat'] as $k)
-                            <div class="flex items-start justify-between gap-3">
-                                <div>
-                                    <p class="text-xs font-bold text-slate-900">
-                                        {{ str_pad((string) $k['peringkat'], 2, '0', STR_PAD_LEFT) }}&nbsp;
-                                        {{ $k['nama'] }}
+                            <div class="flex items-start justify-between gap-2 rounded-xl border border-slate-100 p-3">
+                                <div class="min-w-0">
+                                    <p class="truncate text-xs font-bold text-slate-900">
+                                        {{ str_pad((string) $k['peringkat'], 2, '0', STR_PAD_LEFT) }}&nbsp;{{ $k['nama'] }}
                                     </p>
-                                    <p class="mt-2 text-sm font-bold text-[#0B42C1]">{{ $k['jumlah_suara'] }} suara</p>
+                                    <p class="mt-1.5 text-sm font-bold text-[#0B42C1]">{{ $k['jumlah_suara'] }} suara
+                                    </p>
                                 </div>
-                                <span
-                                    class="mt-1 rounded-md bg-[#E4F5BE] px-2.5 py-1 text-[10px] font-semibold text-[#3F6212]">
+                                <span class="shrink-0 text-[10px] font-semibold"
+                                    style="background: #E4F5BE; color: #3F6212; padding: 4px 10px; border-radius: 6px;">
                                     {{ $persen($k['persentase']) }}%
                                 </span>
                             </div>
                         @empty
-                            <p class="text-xs text-slate-400">Belum ada data.</p>
+                            <p class="text-xs text-slate-400" style="grid-column: 1 / -1;">Belum ada data.</p>
                         @endforelse
                     </div>
-
-                    <p class="mt-5 text-[10px] text-slate-400">Urutan ini bukan penetapan pemenang.</p>
                 </section>
 
                 {{-- 5. Ekspor Laporan --}}
                 <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xs">
-                    <h3 class="text-base font-bold text-slate-900">Ekspor laporan</h3>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-base font-bold text-slate-900">Ekspor laporan</h3>
+
+                        <button type="button" @click="bukaPratinjau()"
+                            class="shrink-0 rounded-lg bg-[#0B4CE0] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#083CB5]"
+                            style="background-color: #0B4CE0;">
+                            Pratinjau laporan
+                        </button>
+                    </div>
+
                     <p class="mt-3 text-[11px] leading-relaxed text-slate-500">
                         Unduh laporan grafik hasil pemungutan suara dalam format PDF. Periksa pratinjau terlebih dahulu
                         sebelum mengekspor.
                     </p>
 
-                    <button type="button" @click="bukaPratinjau()"
-                        class="mt-4 w-full rounded-lg bg-[#0B4CE0] px-4 py-3 text-xs font-semibold text-white transition hover:bg-[#083CB5]">
-                        Pratinjau laporan
-                    </button>
-
-                    <p class="mt-4 text-[10px] leading-relaxed text-slate-400">
+                    <p class="mt-3 border-t border-slate-100 pt-3 text-[10px] leading-relaxed text-slate-400">
                         Laporan berisi ringkasan partisipasi dan perolehan suara kandidat, tanpa menghubungkan identitas
                         pemilih dengan pilihan kandidat.
                     </p>
                 </section>
             </div>
-        </div>
 
-        <p class="text-[10px] font-medium uppercase tracking-wider text-slate-400">
-            Data demo &bull; Identitas dan foto kandidat adalah ilustrasi fiktif.
-        </p>
+            {{-- Dialog: Pratinjau Laporan --}}
+            <div x-show="showPratinjau" x-transition.opacity
+                class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 sm:p-5"
+                style="display: none;">
+                <div class="flex w-full flex-col rounded-3xl bg-white p-4 shadow-xl sm:p-5"
+                    style="height: 94vh; max-width: 1200px;">
+                    <div class="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#071A42] to-[#0E46B8] px-4 py-2.5 text-[11px] font-semibold text-white"
+                        style="flex: 0 0 auto;">
+                        <span>CSSMoRA / ADMIN &bull; Pratinjau laporan</span>
+                        <button type="button" @click="tutupPratinjau()" class="hover:text-blue-200">Tutup
+                            &times;</button>
+                    </div>
 
-        {{-- Dialog: Pratinjau Laporan --}}
-        <div x-show="showPratinjau" x-transition.opacity
-            class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" style="display: none;">
-            <div class="flex max-h-[94vh] w-full max-w-3xl flex-col rounded-3xl bg-white p-5 shadow-xl">
-                <div
-                    class="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#071A42] to-[#0E46B8] px-4 py-2.5 text-[11px] font-semibold text-white">
-                    <span>CSSMoRA / ADMIN &bull; Pratinjau laporan</span>
-                    <button type="button" @click="tutupPratinjau()" class="hover:text-blue-200">Tutup &times;</button>
-                </div>
+                    <p class="mt-3 text-[11px] text-slate-500" style="flex: 0 0 auto;">
+                        Periksa isi laporan di bawah. Tombol Ekspor PDF aktif setelah pratinjau selesai dimuat.
+                    </p>
 
-                <p class="mt-3 text-[11px] text-slate-500">
-                    Periksa isi laporan di bawah. Tombol Ekspor PDF aktif setelah pratinjau selesai dimuat.
-                </p>
+                    <iframe x-ref="bingkai" src="about:blank" title="Pratinjau laporan hasil pemungutan suara"
+                        @load="if ($refs.bingkai.src.startsWith(urlPratinjau)) { siap = true }"
+                        class="mt-3 w-full rounded-xl border border-slate-200 bg-slate-100"
+                        style="flex: 1 1 0%; min-height: 0;"></iframe>
 
-                <iframe x-ref="bingkai" src="about:blank" title="Pratinjau laporan hasil pemungutan suara"
-                    @load="if ($refs.bingkai.src.startsWith(urlPratinjau)) { siap = true }"
-                    class="mt-3 h-[62vh] w-full rounded-xl border border-slate-200 bg-slate-100"></iframe>
-
-                <div class="mt-4 flex justify-end gap-2">
-                    <button type="button" @click="tutupPratinjau()"
-                        class="rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-xs font-semibold text-[#0B42C1] hover:bg-slate-50">
-                        Batal
-                    </button>
-                    <a :href="siap ? urlEkspor : '#'" :aria-disabled="!siap"
-                        :class="siap ? 'hover:bg-[#083CB5]' : 'pointer-events-none cursor-not-allowed opacity-50'"
-                        class="rounded-xl bg-[#0B4CE0] px-6 py-2.5 text-xs font-semibold text-white">
-                        Ekspor PDF
-                    </a>
+                    <div class="mt-4 flex justify-end gap-2" style="flex: 0 0 auto;">
+                        <button type="button" @click="tutupPratinjau()"
+                            class="rounded-xl border border-slate-200 bg-white px-6 py-2.5 text-xs font-semibold text-[#0B42C1] hover:bg-slate-50">
+                            Batal
+                        </button>
+                        <a :href="siap ? urlEkspor : '#'" :aria-disabled="!siap"
+                            :class="siap ? 'hover:bg-[#083CB5]' : 'pointer-events-none cursor-not-allowed opacity-50'"
+                            class="rounded-xl bg-[#0B4CE0] px-6 py-2.5 text-xs font-semibold text-white">
+                            Ekspor PDF
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
 </x-layouts.admin>

@@ -220,8 +220,8 @@
         <div class="flex min-w-0 flex-1 flex-col lg:pl-[256px]">
             {{-- Topbar --}}
             <header
-                class="sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-white px-4 sm:px-8">
-                <div class="flex items-center gap-3">
+                class="sticky top-0 z-30 flex h-[68px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-4 sm:px-8">
+                <div class="flex shrink-0 items-center gap-3">
                     <button type="button" @click="sidebarOpen = true"
                         class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Buka menu">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -234,14 +234,14 @@
                 </div>
 
                 {{-- Right: Optional Search + User Menu --}}
-                <div class="flex items-center gap-3 sm:gap-5">
+                <div class="flex min-w-0 flex-1 items-center justify-end gap-3 sm:gap-5">
                     @isset($topbarSearch)
-                        <div class="hidden sm:block">
+                        <div class="hidden min-w-0 flex-1 sm:block">
                             {{ $topbarSearch }}
                         </div>
                     @endisset
 
-                    <div class="relative" x-data="{ open: false }">
+                    <div class="relative shrink-0" x-data="{ open: false }">
                         <button type="button" @click="open = !open" @click.outside="open = false"
                             class="flex items-center gap-3 rounded-xl px-2 py-1.5 text-left transition hover:bg-slate-50">
                             <div

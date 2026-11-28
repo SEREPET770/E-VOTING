@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\HasilController as AdminHasilController;
 use App\Http\Controllers\Admin\KandidatController as AdminKandidatController;
 use App\Http\Controllers\Admin\PemilihController as AdminPemilihController;
 use App\Http\Controllers\Admin\PengaturanController as AdminPengaturanController;
+use App\Http\Controllers\Admin\PengumumanController as AdminPengumumanController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DaftarKandidatController;
 use App\Http\Controllers\PilihController;
@@ -57,6 +58,18 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/', [AdminHasilController::class, 'index'])->name('index');
         Route::get('/pratinjau', [AdminHasilController::class, 'pratinjau'])->name('pratinjau');
         Route::get('/ekspor/pdf', [AdminHasilController::class, 'eksporPdf'])->name('ekspor-pdf');
+    });
+
+    Route::prefix('pengumuman')->name('pengumuman.')->group(function () {
+        Route::get('/', [AdminPengumumanController::class, 'index'])->name('index');
+        Route::post('/', [AdminPengumumanController::class, 'store'])->name('store');
+
+        // Didaftarkan sebelum '/{id}' agar tidak tertangkap sebagai ID.
+        Route::put('/banner', [AdminPengumumanController::class, 'perbaruiBanner'])->name('banner');
+        Route::put('/footer', [AdminPengumumanController::class, 'perbaruiFooter'])->name('footer');
+
+        Route::put('/{id}', [AdminPengumumanController::class, 'update'])->whereNumber('id')->name('update');
+        Route::delete('/{id}', [AdminPengumumanController::class, 'destroy'])->whereNumber('id')->name('destroy');
     });
 });
 

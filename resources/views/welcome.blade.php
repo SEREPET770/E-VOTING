@@ -249,8 +249,12 @@
     </section>
 
     {{-- Pengumuman + CTA --}}
+    @php
+        // Banner dapat disembunyikan admin dari menu Pengumuman.
+        $tampilkanBanner = (bool) ($pengaturan['tampilkan_banner'] ?? true);
+    @endphp
     <section class="mx-auto max-w-5xl px-4 pb-12">
-        <div class="grid gap-6 lg:grid-cols-2">
+        <div @class(['grid gap-6', 'lg:grid-cols-2' => $tampilkanBanner])>
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-card">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="flex items-center text-lg font-bold text-slate-900">
@@ -282,25 +286,28 @@
                 </div>
             </div>
 
-            <div
-                class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-dark to-blue-800 p-8 text-white shadow-card">
-                <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5"></div>
-                <div class="relative">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-lime/20 mb-4">
-                        <svg class="h-6 w-6 text-accent-lime" fill="none" viewBox="0 0 24 24"
-                            stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
+            @if ($tampilkanBanner)
+                <div
+                    class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary-dark to-blue-800 p-8 text-white shadow-card">
+                    <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5"></div>
+                    <div class="relative">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-lime/20 mb-4">
+                            <svg class="h-6 w-6 text-accent-lime" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold">
+                            {{ $pengaturan['judul_cta'] ?? 'Suara Anda, Masa Depan CSSMoRA' }}
+                        </h3>
+                        <p class="mt-2 text-sm text-blue-200">
+                            {{ $pengaturan['deskripsi_cta'] ?? 'Bersama kita wujudkan organisasi yang lebih baik dan berdampak.' }}
+                        </p>
+                        <p class="mt-4 text-xs text-blue-200/80">{{ $pengaturan['catatan_panitia'] ?? '' }}</p>
                     </div>
-                    <h3 class="text-xl font-bold">{{ $pengaturan['judul_cta'] ?? 'Suara Anda, Masa Depan CSSMoRA' }}
-                    </h3>
-                    <p class="mt-2 text-sm text-blue-200">
-                        {{ $pengaturan['deskripsi_cta'] ?? 'Bersama kita wujudkan organisasi yang lebih baik dan berdampak.' }}
-                    </p>
-                    <p class="mt-4 text-xs text-blue-200/80">{{ $pengaturan['catatan_panitia'] ?? '' }}</p>
                 </div>
-            </div>
         </div>
+        @endif
     </section>
 </x-layouts.app>

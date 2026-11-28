@@ -46,11 +46,13 @@
             }
 
             .kertas {
-                max-width: 760px;
-                margin: 18px auto;
+                max-width: 820px;
+                margin: 20px auto;
                 background: #ffffff;
-                padding: 28px 32px;
+                padding: 32px 40px;
                 border: 1px solid #cbd5e1;
+                /* Perbesar seluruh isi kertas agar nyaman dibaca di layar. */
+                zoom: 1.3;
             }
         @endif
     </style>
