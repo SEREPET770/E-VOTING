@@ -16,8 +16,7 @@ class PemilihController extends Controller
 {
     public function __construct(
         private readonly PemilihRepository $pemilihRepository,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): View
     {
@@ -40,17 +39,19 @@ class PemilihController extends Controller
             ]
         );
 
-        $totalSemua = $semuaPemilih->count();
-        $sudahMemilih = $semuaPemilih->where('sudah_memilih', true)->count();
-        $belumMemilih = max(0, $totalSemua - $sudahMemilih);
+        $partisipasi = $this->pemilihRepository->statistikPartisipasi();
+        $totalSemua = (int) $partisipasi['total_pemilih'];
+        $sudahMemilih = (int) $partisipasi['sudah_memilih'];
+        $belumMemilih = (int) $partisipasi['belum_memilih'];
         $instansiTerwakili = $semuaPemilih
+            ->where('status_aktif', true)
             ->pluck('asal_instansi')
             ->filter()
             ->unique()
             ->count();
 
-        $persentaseSudah = $totalSemua > 0 ? round(($sudahMemilih / $totalSemua) * 100, 1) : 0.0;
-        $persentaseBelum = $totalSemua > 0 ? round(($belumMemilih / $totalSemua) * 100, 1) : 0.0;
+        $persentaseSudah = (float) $partisipasi['persentase'];
+        $persentaseBelum = $totalSemua > 0 ? round(100 - $persentaseSudah, 1) : 0.0;
 
         $selectedRegion = (string) $request->string('region')->trim();
 
@@ -127,7 +128,6 @@ class PemilihController extends Controller
             'email' => $validated['email'],
             'angkatan' => $validated['angkatan'],
             'asal_instansi' => $validated['asal_instansi'],
-            'status_aktif' => true,
         ];
 
         if (! empty($validated['kode_akses'])) {
@@ -149,6 +149,16 @@ class PemilihController extends Controller
 
     public function destroy(int|string $id): RedirectResponse
     {
+        // Pemilih yang sudah memilih tidak boleh dihapus: suaranya sudah dihitung,
+        // sehingga menghapusnya membuat suara masuk melebihi jumlah pemilih berhak.
+        $pemilih = $this->pemilihRepository->cariById($id);
+
+        if ($pemilih !== null && (bool) ($pemilih['sudah_memilih'] ?? false)) {
+            return redirect()
+                ->route('admin.pemilih.index')
+                ->with('error', 'Pemilih yang sudah memilih tidak dapat dihapus agar data partisipasi tetap sesuai dengan suara masuk.');
+        }
+
         $deleted = $this->pemilihRepository->hapus($id);
 
         return redirect()

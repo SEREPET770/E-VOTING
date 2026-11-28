@@ -103,14 +103,29 @@
                     <div>
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Status Suara Anda
                         </p>
-                        <span
-                            class="rounded-full border border-slate-300 px-3 py-0.5 text-xs font-bold text-slate-700">Belum
-                            Memilih</span>
+                        @if ($isAdmin)
+                            <span
+                                class="rounded-full border border-amber-300 bg-amber-50 px-3 py-0.5 text-xs font-bold text-amber-700">Admin
+                                (pratinjau)</span>
+                        @else
+                            <span
+                                class="rounded-full border border-slate-300 px-3 py-0.5 text-xs font-bold text-slate-700">Belum
+                                Memilih</span>
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    @if ($isAdmin)
+        <section class="mx-auto mt-8 max-w-5xl px-4">
+            <div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                <strong>Mode pratinjau admin.</strong>
+                Anda melihat halaman ini seperti yang dilihat pemilih. Akun admin tidak dapat memberikan suara.
+            </div>
+        </section>
+    @endif
 
     {{-- Kandidat Detail Cards --}}
     <section class="mx-auto max-w-6xl px-4 py-10">
@@ -188,26 +203,27 @@
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
                             </svg>
-                            3 Program Kerja Unggulan
+                            {{ count($k['program_unggulan']) }} Program Kerja Unggulan
                         </h4>
                         <div class="mt-3 space-y-2">
-                            {{ count($k['program_unggulan']) }} Program Kerja Unggulan
-                            <div class="flex items-start space-x-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                            @foreach ($k['program_unggulan'] as $program)
                                 <div
-                                    class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100">
-                                    <svg class="h-3.5 w-3.5 text-blue-600" fill="none" viewBox="0 0 24 24"
-                                        stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-                                    </svg>
+                                    class="flex items-start space-x-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                                    <div
+                                        class="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100">
+                                        <svg class="h-3.5 w-3.5 text-blue-600" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-sm font-medium text-slate-700">{{ $program }}</p>
                                 </div>
-                                <p class="text-sm font-medium text-slate-700">{{ $program }}</p>
-                            </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
             @endforeach
-        </div>
-        </div>
-        </div>
-        @endforeach
         </div>
     </section>
 
@@ -231,7 +247,7 @@
                 </div>
                 <a href="{{ route('pilih.index') }}"
                     class="inline-flex items-center rounded-full bg-accent-lime px-6 py-3 text-sm font-bold text-primary-dark shadow hover:bg-lime-400 transition">
-                    Pilih Kandidat Sekarang &rarr;
+                    {{ $isAdmin ? 'Lihat Halaman Pilih' : 'Pilih Kandidat Sekarang' }} &rarr;
                 </a>
             </div>
         </div>

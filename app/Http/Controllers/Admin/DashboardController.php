@@ -19,8 +19,7 @@ class DashboardController extends Controller
         private readonly PengaturanRepository $pengaturanRepository,
         private readonly PengumumanRepository $pengumumanRepository,
         private readonly HasilSuaraRepository $hasilSuaraRepository,
-    ) {
-    }
+    ) {}
 
     public function __invoke(): View
     {
@@ -49,7 +48,7 @@ class DashboardController extends Controller
                 'persentase_sudah' => $persentasePartisipasi,
                 'persentase_belum' => $persentaseBelum,
                 'total_kandidat' => count($kandidatAktif),
-                'total_suara_masuk' => max($sudahMemilih, $this->hasilSuaraRepository->totalSuaraMasuk()),
+                'total_suara_masuk' => $this->hasilSuaraRepository->totalSuaraMasuk(),
             ],
             'pengaturan' => $pengaturan,
             'statusPemilihan' => $statusPemilihan,

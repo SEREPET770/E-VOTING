@@ -151,8 +151,11 @@
                         <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Status Suara Anda
                         </p>
                         <span
-                            class="rounded-full border border-slate-300 px-3 py-0.5 text-xs font-bold text-slate-700">Belum
-                            Memilih</span>
+                            @class([
+                                'rounded-full border px-3 py-0.5 text-xs font-bold',
+                                'border-green-300 bg-green-50 text-green-700' => $sudahMemilih,
+                                'border-slate-300 text-slate-700' => !$sudahMemilih,
+                            ])>{{ $sudahMemilih ? 'Sudah Memilih' : 'Belum Memilih' }}</span>
                     </div>
                 </div>
             </div>

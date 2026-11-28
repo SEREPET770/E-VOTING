@@ -79,11 +79,14 @@ class AdminPengaturanTest extends TestCase
   {
     $this->atur('berlangsung', Carbon::now('Asia/Jakarta')->subHour(), Carbon::now('Asia/Jakarta')->addDay());
 
-    $this->actingAs($this->admin())->put('/admin/pengaturan', $this->formValid())
+    $form = array_merge($this->formValid(), ['periode_pemilihan' => '2030-2031']);
+
+    $this->actingAs($this->admin())->put('/admin/pengaturan', $form)
       ->assertRedirect('/admin/pengaturan')
       ->assertSessionHas('error');
 
-    $this->assertNotSame('2026–2027', $this->repo()->ambil('periode_pemilihan'));
+    // Nilai tidak berubah: periode bawaan tetap 2026–2027, bukan 2030–2031.
+    $this->assertSame('2026–2027', $this->repo()->ambil('periode_pemilihan'));
   }
 
   public function test_jadwal_tidak_valid_ditolak(): void

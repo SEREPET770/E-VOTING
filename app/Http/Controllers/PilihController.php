@@ -10,6 +10,7 @@ use App\Repositories\PengaturanRepository;
 
 class PilihController extends Controller
 {
+    public const PEMILIH_DEMO_ID = 1;
     protected $kandidatRepo;
     protected $pengaturanRepo;
 
@@ -22,16 +23,17 @@ class PilihController extends Controller
     /**
      * Tampilkan halaman pilih kandidat (demo tanpa login).
      */
-    public function index()
+    public function index(Request $request)
     {
         // Demo: gunakan voter ID tetap 1
-        $voterId  = 1; // TODO: ganti ke Auth::id() bila login diaktifkan
+        $voterId  = self::PEMILIH_DEMO_ID; // TODO: ganti ke Auth::id() bila login diaktifkan
         $hasVoted = Cache::get("sudah_memilih.$voterId", false);
 
         $candidates = $this->kandidatRepo->aktif();
         $election   = $this->pengaturanRepo->semua();
+        $isAdmin    = (bool) $request->user()?->isAdmin();
 
-        return view('pilih.index', compact('candidates', 'election', 'hasVoted'));
+        return view('pilih.index', compact('candidates', 'election', 'hasVoted', 'isAdmin'));
     }
 
     /**
@@ -39,7 +41,12 @@ class PilihController extends Controller
      */
     public function store(Request $request)
     {
-        $voterId = 1; // TODO: Auth::id() ketika autentikasi dipakai
+        // Akun admin hanya memantau tampilan pemilih; tidak boleh memberikan suara.
+        if ($request->user()?->isAdmin()) {
+            return back()->withErrors(['vote' => 'Akun admin tidak dapat memberikan suara. Halaman ini hanya untuk pratinjau.']);
+        }
+
+        $voterId = self::PEMILIH_DEMO_ID; // TODO: Auth::id() ketika autentikasi dipakai
         $election = $this->pengaturanRepo->semua();
 
         // Pastikan pemilihan sedang berlangsung
