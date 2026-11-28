@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\HasilController as AdminHasilController;
 use App\Http\Controllers\Admin\KandidatController as AdminKandidatController;
 use App\Http\Controllers\Admin\PemilihController as AdminPemilihController;
 use App\Http\Controllers\Admin\PengaturanController as AdminPengaturanController;
-use App\Http\Controllers\Admin\HasilController as AdminHasilController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DaftarKandidatController;
 use App\Http\Controllers\PilihController;

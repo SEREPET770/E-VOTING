@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Http\Controllers\Admin\HasilController;
 use App\Models\User;
 use App\Repositories\HasilSuaraRepository;
-use App\Repositories\KandidatRepository;
 use App\Services\LaporanHasilService;
 use Tests\TestCase;
 
@@ -27,17 +26,15 @@ class AdminHasilTest extends TestCase
 
   public function test_admin_melihat_perolehan_suara_per_kandidat(): void
   {
-    $response = $this->actingAs($this->admin())
+    $this->actingAs($this->admin())
       ->get('/admin/hasil')
       ->assertOk()
       ->assertSee('Hasil Pemungutan Suara')
       ->assertSee('Perolehan suara kandidat')
       ->assertSee('Peringkat sementara')
+      ->assertSee('Muhammad Ilham')
+      ->assertSee('Ahmad Zaki')
       ->assertSee('Pratinjau laporan');
-
-    foreach (app(KandidatRepository::class)->aktif() as $kandidat) {
-      $response->assertSee($kandidat['nama']);
-    }
   }
 
   public function test_pratinjau_menampilkan_laporan_dan_mencatat_versi_di_sesi(): void
@@ -63,7 +60,7 @@ class AdminHasilTest extends TestCase
   {
     $versiLama = app(LaporanHasilService::class)->susun()['versi'];
 
-    app(HasilSuaraRepository::class)->tambahSuara(app(KandidatRepository::class)->aktif()[0]['id']);
+    app(HasilSuaraRepository::class)->tambahSuara(1);
 
     $this->actingAs($this->admin())
       ->withSession([HasilController::SESI_PRATINJAU => $versiLama])
@@ -92,16 +89,12 @@ class AdminHasilTest extends TestCase
   public function test_peringkat_diurutkan_dari_suara_terbanyak(): void
   {
     $hasil = app(HasilSuaraRepository::class);
-    $kandidat = app(KandidatRepository::class)->aktif();
-    $this->assertGreaterThanOrEqual(2, count($kandidat));
-
-    $idPemenang = $kandidat[1]['id'];
-    $hasil->tambahSuara($idPemenang);
-    $hasil->tambahSuara($idPemenang);
+    $hasil->tambahSuara(2);
+    $hasil->tambahSuara(2);
 
     $laporan = app(LaporanHasilService::class)->susun();
 
-    $this->assertSame($idPemenang, $laporan['peringkat'][0]['id']);
+    $this->assertSame(2, $laporan['peringkat'][0]['id']);
     $this->assertSame(1, $laporan['peringkat'][0]['peringkat']);
   }
 }

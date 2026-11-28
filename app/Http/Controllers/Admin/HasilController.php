@@ -4,64 +4,69 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\LaporanHasilService;
+use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Http\Response;
 
 class HasilController extends Controller
 {
-    public const SESI_PRATINJAU = 'admin.hasil.pratinjau.versi';
+    /**
+     * Kunci sesi penanda laporan yang sudah dipratinjau admin.
+     */
+    public const SESI_PRATINJAU = 'hasil.versi_pratinjau';
 
     public function __construct(
-        private readonly LaporanHasilService $laporanHasilService,
-    ) {
-    }
+        private readonly LaporanHasilService $laporanService,
+    ) {}
 
     public function index(): View
     {
         return view('admin.hasil.index', [
-            'laporan' => $this->laporanHasilService->susun(),
+            'laporan' => $this->laporanService->susun(),
         ]);
     }
 
-    public function pratinjau(Request $request): View
+    /**
+     * Pratinjau laporan (HTML yang sama persis dengan isi PDF).
+     */
+    public function pratinjau(Request $request): Response
     {
-        $laporan = $this->laporanHasilService->susun();
+        $laporan = $this->laporanService->susun(true);
+
         $request->session()->put(self::SESI_PRATINJAU, $laporan['versi']);
 
-        return view('admin.hasil.pratinjau', [
-            'laporan' => $laporan,
-        ]);
+        return response(
+            view('admin.hasil.laporan', ['laporan' => $laporan, 'mode' => 'pratinjau'])->render(),
+            200,
+            ['Cache-Control' => 'no-store, private']
+        );
     }
 
-    public function eksporPdf(Request $request): Response
+    /**
+     * Unduh PDF. Hanya diizinkan bila isi laporan saat ini sudah dipratinjau.
+     */
+    public function eksporPdf(Request $request): Response|RedirectResponse
     {
-        $versiPratinjau = $request->session()->get(self::SESI_PRATINJAU);
+        $laporan = $this->laporanService->susun(true);
 
-        if (! is_string($versiPratinjau) || $versiPratinjau === '') {
+        if ($request->session()->get(self::SESI_PRATINJAU) !== $laporan['versi']) {
             return redirect()
                 ->route('admin.hasil.index')
-                ->with('error', 'Pratinjau laporan terlebih dahulu sebelum mengekspor PDF.');
+                ->with('error', 'Buka pratinjau laporan terlebih dahulu. Jika data suara berubah sejak pratinjau, pratinjau ulang sebelum mengekspor.');
         }
 
-        $laporan = $this->laporanHasilService->susun(sertakanFoto: true);
+        $pdf = $this->laporanService->buatPdf(
+            view('admin.hasil.laporan', ['laporan' => $laporan, 'mode' => 'pdf'])->render()
+        );
 
-        if (! hash_equals((string) $laporan['versi'], $versiPratinjau)) {
-            $request->session()->forget(self::SESI_PRATINJAU);
+        $namaBerkas = 'laporan-hasil-pemungutan-suara-' . Carbon::now('Asia/Jakarta')->format('Ymd-His') . '.pdf';
 
-            return redirect()
-                ->route('admin.hasil.index')
-                ->with('error', 'Data hasil berubah. Silakan buat pratinjau baru sebelum mengekspor PDF.');
-        }
-
-        $html = view('admin.hasil.pdf', [
-            'laporan' => $laporan,
-        ])->render();
-        $pdf = $this->laporanHasilService->buatPdf($html);
-
-        return response($pdf, Response::HTTP_OK, [
+        return response($pdf, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="laporan-hasil-pemungutan-suara.pdf"',
+            'Content-Disposition' => 'attachment; filename="' . $namaBerkas . '"',
+            'Cache-Control' => 'no-store, private',
         ]);
     }
 }

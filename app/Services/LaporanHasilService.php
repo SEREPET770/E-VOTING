@@ -38,7 +38,6 @@ class LaporanHasilService
   {
     $status = $this->pengaturanRepository->statusPemilihan();
     $pengaturan = $this->pengaturanRepository->semua();
-    $terverifikasi = (bool) ($pengaturan['hasil_terverifikasi'] ?? false);
     $partisipasi = $this->pemilihRepository->statistikPartisipasi();
     $totalSuara = $this->hasilSuaraRepository->totalSuaraMasuk();
 
@@ -81,9 +80,8 @@ class LaporanHasilService
       'nama_pemilihan' => (string) ($pengaturan['nama_pemilihan'] ?? 'Pemilihan CSSMoRA'),
       'periode' => (string) ($pengaturan['periode_pemilihan'] ?? ''),
       'status' => $status,
-      'terverifikasi' => $status === 'selesai' && $terverifikasi,
-      'status_label' => $this->labelStatus($status, $terverifikasi),
-      'status_catatan' => $this->catatanStatus($status, $terverifikasi),
+      'status_label' => $this->labelStatus($status),
+      'status_catatan' => $this->catatanStatus($status),
       'dibuat_pada' => Carbon::now(self::ZONA_WAKTU)->locale('id')->translatedFormat('d F Y, H.i') . ' WIB',
       'statistik' => $stat,
       'kandidat' => $baris,
@@ -92,7 +90,6 @@ class LaporanHasilService
       // Penanda isi laporan: berubah bila status, suara, atau partisipasi berubah.
       'versi' => md5((string) json_encode([
         $status,
-        $terverifikasi,
         $totalSuara,
         array_map(fn(array $b): array => [$b['id'], $b['jumlah_suara']], $baris),
         $partisipasi,
@@ -144,22 +141,20 @@ class LaporanHasilService
     return $baris;
   }
 
-  private function labelStatus(string $status, bool $terverifikasi): string
+  private function labelStatus(string $status): string
   {
-    return match (true) {
-      $status === 'berlangsung' => 'Hasil sementara (pemungutan suara masih berlangsung)',
-      $status === 'selesai' && $terverifikasi => 'Hasil akhir (sudah diverifikasi)',
-      $status === 'selesai' => 'Pemungutan suara selesai (menunggu verifikasi)',
+    return match ($status) {
+      'berlangsung' => 'Hasil sementara (pemungutan suara masih berlangsung)',
+      'selesai' => 'Pemungutan suara selesai (menunggu verifikasi)',
       default => 'Pemungutan suara belum dimulai',
     };
   }
 
-  private function catatanStatus(string $status, bool $terverifikasi): string
+  private function catatanStatus(string $status): string
   {
-    return match (true) {
-      $status === 'berlangsung' => 'Angka dapat berubah selama pemungutan suara masih berlangsung.',
-      $status === 'selesai' && $terverifikasi => 'Hasil telah diverifikasi panitia.',
-      $status === 'selesai' => 'Hasil tetap berstatus sementara hingga diverifikasi panitia.',
+    return match ($status) {
+      'berlangsung' => 'Angka dapat berubah selama pemungutan suara masih berlangsung.',
+      'selesai' => 'Hasil tetap berstatus sementara hingga diverifikasi panitia.',
       default => 'Belum ada pemungutan suara yang resmi berjalan; angka yang tampil bukan hasil pemilihan.',
     };
   }
