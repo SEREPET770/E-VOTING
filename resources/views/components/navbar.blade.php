@@ -3,15 +3,7 @@
         <div class="flex h-16 items-center justify-between">
             {{-- Logo --}}
             <div class="flex items-center space-x-2">
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
-                    <svg class="h-6 w-6 text-accent-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21" />
-                    </svg>
-                </div>
-                <div>
-                    <p class="text-sm font-bold leading-tight">{{ $siteSettings['nama_organisasi'] ?? 'CSSMoRA' }}</p>
-                    <p class="text-[10px] uppercase tracking-wider text-blue-300">E-Voting Portal</p>
-                </div>
+                <img src="{{ asset('logo.png') }}" alt="Logo CSSMoRA" class="h-8 w-auto object-contain">
             </div>
 
             {{-- Navigation Links --}}

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\KandidatController as AdminKandidatController;
 use App\Http\Controllers\Admin\PemilihController as AdminPemilihController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\DaftarKandidatController;
@@ -25,7 +26,7 @@ Route::middleware('auth')->get('/dashboard', function (Request $request) {
 })->name('dashboard');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', fn () => redirect()->route('admin.dashboard'));
+    Route::get('/', fn() => redirect()->route('admin.dashboard'));
     Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
 
     Route::prefix('pemilih')->name('pemilih.')->group(function () {
@@ -34,6 +35,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::post('/', [AdminPemilihController::class, 'store'])->name('store');
         Route::put('/{id}', [AdminPemilihController::class, 'update'])->name('update');
         Route::delete('/{id}', [AdminPemilihController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('kandidat')->name('kandidat.')->group(function () {
+        Route::get('/', [AdminKandidatController::class, 'index'])->name('index');
+        Route::post('/', [AdminKandidatController::class, 'store'])->name('store');
+        Route::put('/{id}', [AdminKandidatController::class, 'update'])->name('update');
+        Route::delete('/{id}', [AdminKandidatController::class, 'destroy'])->name('destroy');
     });
 });
 
@@ -52,4 +60,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

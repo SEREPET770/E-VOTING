@@ -17,13 +17,13 @@ class PemungutanSuaraSecurityTest extends TestCase
         $pemilihRepo = app(PemilihRepository::class);
         $hasilRepo = app(HasilSuaraRepository::class);
 
-        $awalSuaraKandidat3 = $hasilRepo->suaraUntukKandidat(3);
+        $awalSuaraKandidat2 = $hasilRepo->suaraUntukKandidat(2);
         $this->assertFalse($pemilihRepo->sudahMemilih(1));
 
-        $service->kirimSuara(1, 3);
+        $service->kirimSuara(1, 2);
 
         $this->assertTrue($pemilihRepo->sudahMemilih(1));
-        $this->assertSame($awalSuaraKandidat3 + 1, $hasilRepo->suaraUntukKandidat(3));
+        $this->assertSame($awalSuaraKandidat2 + 1, $hasilRepo->suaraUntukKandidat(2));
 
         $pemilih = $pemilihRepo->cariById(1);
         $this->assertNotNull($pemilih);
@@ -32,7 +32,7 @@ class PemungutanSuaraSecurityTest extends TestCase
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('sudah menggunakan hak pilih');
-        $service->kirimSuara(1, 3);
+        $service->kirimSuara(1, 2);
     }
 
     public function test_suara_ditolak_saat_pemilihan_ditutup(): void

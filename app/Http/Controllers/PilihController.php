@@ -28,7 +28,7 @@ class PilihController extends Controller
         $voterId  = 1; // TODO: ganti ke Auth::id() bila login diaktifkan
         $hasVoted = Cache::get("sudah_memilih.$voterId", false);
 
-        $candidates = $this->kandidatRepo->semua();
+        $candidates = $this->kandidatRepo->aktif();
         $election   = $this->pengaturanRepo->semua();
 
         return view('pilih.index', compact('candidates', 'election', 'hasVoted'));
@@ -58,7 +58,7 @@ class PilihController extends Controller
         ]);
         $candidateId = $validated['candidate_id'];
 
-        $candidates = $this->kandidatRepo->semua();
+        $candidates = $this->kandidatRepo->aktif();
         $candidate  = collect($candidates)->firstWhere('id', $candidateId);
         if (! $candidate) {
             return back()->withErrors(['vote' => 'Kandidat yang dipilih tidak valid.']);

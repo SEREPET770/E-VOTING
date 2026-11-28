@@ -4,15 +4,7 @@
             {{-- Left: Logo + Tagline --}}
             <div class="flex items-center space-x-4">
                 <div class="flex items-center space-x-2">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10">
-                        <svg class="h-5 w-5 text-accent-lime" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21" />
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold leading-tight">{{ $siteSettings['nama_organisasi'] ?? 'CSSMoRA' }}</p>
-                        <p class="text-[9px] uppercase tracking-wider text-blue-300">E-Voting Portal</p>
-                    </div>
+                    <img src="{{ asset('logo.png') }}" alt="Logo CSSMoRA" class="h-6 w-auto object-contain">
                 </div>
                 <div class="hidden sm:block h-6 w-px bg-white/20"></div>
                 <p class="hidden sm:block font-serif italic text-sm text-blue-200">{{ $siteSettings['tagline_footer'] ?? 'Loyalitas Tanpa Batas' }}</p>
