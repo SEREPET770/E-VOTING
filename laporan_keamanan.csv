@@ -1,0 +1,13 @@
+kategori,uji,status,detail
+SQL Injection,payload: ' OR '1'='1,AMAN,"Ditolak normal, tidak ada bypass/error bocor"
+SQL Injection,payload: ' OR '1'='1' -- ,AMAN,"Ditolak normal, tidak ada bypass/error bocor"
+SQL Injection,payload: admin'--,AMAN,"Ditolak normal, tidak ada bypass/error bocor"
+SQL Injection,payload: ' UNION SELECT NULL--,AMAN,"Ditolak normal, tidak ada bypass/error bocor"
+CSRF,Submit tanpa token,AMAN,Server menolak dengan 419 Page Expired (sesuai perilaku Laravel)
+Security Headers,X-Frame-Options,TIDAK ADA,Fungsi: Mencegah clickjacking. Pertimbangkan tambahkan.
+Security Headers,X-Content-Type-Options,TIDAK ADA,Fungsi: Mencegah MIME sniffing. Pertimbangkan tambahkan.
+Security Headers,Content-Security-Policy,TIDAK ADA,Fungsi: Mitigasi XSS. Pertimbangkan tambahkan.
+Security Headers,Strict-Transport-Security,TIDAK ADA,Fungsi: Paksa HTTPS (hanya relevan kalau pakai HTTPS). Pertimbangkan tambahkan.
+Security Headers,Referrer-Policy,TIDAK ADA,Fungsi: Kontrol informasi referrer. Pertimbangkan tambahkan.
+Cookie Flags,XSRF-TOKEN,PERLU DIPERBAIKI,"HttpOnly=False, Secure=False, SameSite=True (Secure wajar False di localhost/HTTP, tapi WAJIB True di produksi/HTTPS)"
+Cookie Flags,cssmora-e-voting-portal-session,AMAN,"HttpOnly=True, Secure=False, SameSite=True (Secure wajar False di localhost/HTTP, tapi WAJIB True di produksi/HTTPS)"

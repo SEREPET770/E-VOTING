@@ -77,7 +77,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 Route::get('/daftar-kandidat', DaftarKandidatController::class)->name('daftar-kandidat');
 
 // Pilih Kandidat
-Route::prefix('pilih')->name('pilih.')->group(function () {
+Route::middleware('auth')->prefix('pilih')->name('pilih.')->group(function () {
     Route::get('/', [PilihController::class, 'index'])->name('index');
     Route::post('/', [PilihController::class, 'store'])->name('store');
 });

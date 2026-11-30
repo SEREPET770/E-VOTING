@@ -1,0 +1,8 @@
+percobaan,nia,password_dicoba,status,waktu_respon_detik,url_akhir
+1,DEMO-NIA-ANDA,password,GAGAL (kredensial salah),0.63,http://localhost:8000/login
+2,DEMO-NIA-ANDA,123456,GAGAL (kredensial salah),0.22,http://localhost:8000/login
+3,DEMO-NIA-ANDA,demo123,GAGAL (kredensial salah),0.18,http://localhost:8000/login
+4,DEMO-NIA-ANDA,qwerty,GAGAL (kredensial salah),0.16,http://localhost:8000/login
+5,DEMO-NIA-ANDA,admin123,GAGAL (kredensial salah),0.18,http://localhost:8000/login
+6,DEMO-NIA-ANDA,12345678,TERDETEKSI LOCKOUT/RATE-LIMIT,0.19,http://localhost:8000/login
+final,DEMO-NIA-ANDA,PASSWORD_DEMO_ASLI,TERDETEKSI LOCKOUT/RATE-LIMIT,0.18,http://localhost:8000/login

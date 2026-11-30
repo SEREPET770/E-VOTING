@@ -22,7 +22,7 @@ class BerandaController extends Controller
         return view('welcome', [
             'pengaturan' => $this->pengaturanRepository->semua(),
             'statusPemilihan' => $this->pengaturanRepository->statusPemilihan(),
-            'sudahMemilih' => $this->pemilihRepository->sudahMemilih(PilihController::PEMILIH_DEMO_ID),
+            'sudahMemilih' => $this->pemilihRepository->sudahMemilih(1),
             'kandidatAktif' => $this->kandidatRepository->aktif(),
             'pengumumanAktif' => $this->pengumumanRepository->aktif(),
         ]);
